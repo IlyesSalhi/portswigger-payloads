@@ -40,5 +40,5 @@ One file per topic in `payloads/`. Each row: the lab, where the input lands, the
 | [GraphQL API vulnerabilities](payloads/graphql.md) | 0 |
 | [Race conditions](payloads/race-conditions.md) | 0 |
 | [NoSQL injection](payloads/nosql-injection.md) | 0 |
-| [API testing](payloads/api-testing.md) | 0 |
+| [API testing](payloads/api-testing.md) | 2 |
 | [Web LLM attacks](payloads/llm-attacks.md) | 0 |
