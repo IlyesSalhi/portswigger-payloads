@@ -8,6 +8,7 @@
 | User ID controlled by request parameter | `GET /my-account?id=<username>` | `GET /my-account?id=carlos` | Page is chosen purely from the `id` parameter, with no check against the session, so you just get carlos's account (horizontal privilege escalation) |
 | User ID controlled by request parameter with data leakage in redirect | `GET /my-account?id=<username>` (account page keyed on a URL parameter) | `GET /my-account?id=carlos` | Server detects you're not carlos and returns `302 → /login`, but the redirect response body still contains carlos's full account page, API key included |
 | Method-based access control can be circumvented | `POST /admin-roles` (admin-only; params `username`, `action=upgrade`) | Resend as `GET /admin-roles?username=carlos&action=upgrade` | Access control is enforced only on the POST handler; the same action over GET isn't checked. `302 → /admin` = upgraded |
+| URL-based access control can be circumvented | front-end blocks `/admin`; back-end honours `X-Original-URL` | `GET /?username=carlos` + header `X-Original-URL: /admin/delete` | Front-end only filters the request path; the back-end overrides it with `X-Original-URL`, so `/` passes the filter but `/admin/delete` actually runs |
 
 ## Notes
 
@@ -29,3 +30,7 @@
 - Admin panel upgrades users with `POST /admin-roles`. As wiener that POST is blocked.
 - Right-click → Change request method (or hand-edit) to turn it into `GET /admin-roles?username=carlos&action=upgrade`.
 - Works because the restriction is tied to the HTTP method, not the action. Also try an arbitrary method (e.g. POSTX) if GET is filtered too.
+
+### URL-based access control
+- Front-end gateway allows/denies on the URL path, but the app supports `X-Original-URL` / `X-Rewrite-URL` headers.
+- Request an allowed path (`/`) and smuggle the real target in the header. Put query params (`?username=carlos`) on the main request line, not the header.

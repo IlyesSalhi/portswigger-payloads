@@ -12,19 +12,19 @@ One file per topic in `payloads/`. Each row: the lab, where the input lands, the
 
 | Topic | Labs done |
 |-------|-----------|
-| [SQL injection](payloads/sql-injection.md) | 0 |
+| [SQL injection](payloads/sql-injection.md) | 7 |
 | [Cross-site scripting (XSS)](payloads/xss.md) | 0 |
-| [CSRF](payloads/csrf.md) | 0 |
+| [CSRF](payloads/csrf.md) | 3 |
 | [Clickjacking](payloads/clickjacking.md) | 0 |
 | [DOM-based vulnerabilities](payloads/dom-based.md) | 0 |
 | [CORS](payloads/cors.md) | 0 |
 | [XXE injection](payloads/xxe.md) | 0 |
-| [SSRF](payloads/ssrf.md) | 0 |
+| [SSRF](payloads/ssrf.md) | 4 |
 | [HTTP request smuggling](payloads/request-smuggling.md) | 0 |
 | [OS command injection](payloads/os-command-injection.md) | 0 |
 | [Server-side template injection](payloads/ssti.md) | 0 |
 | [Path traversal](payloads/path-traversal.md) | 0 |
-| [Access control](payloads/access-control.md) | 4 |
+| [Access control](payloads/access-control.md) | 5 |
 | [Authentication](payloads/authentication.md) | 0 |
 | [WebSockets](payloads/websockets.md) | 0 |
 | [Web cache poisoning](payloads/web-cache-poisoning.md) | 0 |
