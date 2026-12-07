@@ -17,5 +17,4 @@
 - Add a single `'` to trigger an error → confirms injectable.
 - Find column count with `ORDER BY n` (increment to error) or `UNION SELECT NULL,NULL,...`.
 - `NULL` is type-agnostic — use it while counting columns, then swap in a string column for data.
-- Golden rule: **don't guess the schema, enumerate it** with `information_schema` (or `all_tables` on Oracle, names in UPPERCASE).
 - OOB is preferred when available: high success rate, direct exfiltration vs hundreds of requests for boolean/time-based. DNS labels max 63 chars / 253 total — hex-encode and chunk long values.
