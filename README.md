@@ -25,7 +25,7 @@ One file per topic in `payloads/`. Each row: the lab, where the input lands, the
 | [Server-side template injection](payloads/ssti.md) | 0 |
 | [Path traversal](payloads/path-traversal.md) | 0 |
 | [Access control](payloads/access-control.md) | 7 |
-| [Authentication](payloads/authentication.md) | 0 |
+| [Authentication](payloads/authentication.md) | 2 |
 | [WebSockets](payloads/websockets.md) | 0 |
 | [Web cache poisoning](payloads/web-cache-poisoning.md) | 0 |
 | [Web cache deception](payloads/web-cache-deception.md) | 0 |
