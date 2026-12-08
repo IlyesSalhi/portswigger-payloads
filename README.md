@@ -2,8 +2,6 @@
 
 Personal notebook of payloads learned while working through the [PortSwigger Web Security Academy](https://portswigger.net/web-security) labs.
 
-> For use on PortSwigger labs and systems I'm authorised to test only.
-
 ## How each entry is logged
 
 One file per topic in `payloads/`. Each row: the lab, where the input lands, the payload, and why it works.
