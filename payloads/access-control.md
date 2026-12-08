@@ -4,43 +4,22 @@
 
 | Lab | Context / sink | Payload | Why it works |
 |-----|----------------|---------|--------------|
-| Insecure direct object references | `GET /download-transcript/<n>.txt` (live chat transcripts stored as static files with incrementing names) | `GET /download-transcript/1.txt` | Server serves any transcript by filename with no ownership check. File 1 is another user's chat, where they gave away their password |
-| User ID controlled by request parameter | `GET /my-account?id=<username>` | `GET /my-account?id=carlos` | Page is chosen purely from the `id` parameter, with no check against the session, so you just get carlos's account (horizontal privilege escalation) |
-| User ID controlled by request parameter with data leakage in redirect | `GET /my-account?id=<username>` (account page keyed on a URL parameter) | `GET /my-account?id=carlos` | Server detects you're not carlos and returns `302 → /login`, but the redirect response body still contains carlos's full account page, API key included |
-| Method-based access control can be circumvented | `POST /admin-roles` (admin-only; params `username`, `action=upgrade`) | Resend as `GET /admin-roles?username=carlos&action=upgrade` | Access control is enforced only on the POST handler; the same action over GET isn't checked. `302 → /admin` = upgraded |
-| URL-based access control can be circumvented | front-end blocks `/admin`; back-end honours `X-Original-URL` | `GET /?username=carlos` + header `X-Original-URL: /admin/delete` | Front-end only filters the request path; the back-end overrides it with `X-Original-URL`, so `/` passes the filter but `/admin/delete` actually runs |
-| Multi-step process with no access control on one step | `POST /admin-roles` final confirmation step | body `action=upgrade&confirmed=true&username=wiener` | Access control is checked on the first step but not the final `confirmed=true` POST; send that step directly to upgrade yourself |
-| Referer-based access control | `GET /admin-roles?username=wiener&action=upgrade` | same request + header `Referer: https://LAB/admin` | Admin actions are gated only on the `Referer` header; supply one pointing at `/admin` and the low-priv request is allowed |
+| Unprotected admin functionality | `/robots.txt` → admin path | Read `/robots.txt`, browse to `/administrator-panel`, delete carlos | Admin panel has no auth, just an unlinked URL |
+| Unprotected admin, unpredictable URL | admin URL in JS | Find the admin path hard-coded in a page's JavaScript | "Security by obscurity" leaked client-side |
+| User role controlled by request parameter | `/admin` + `Admin` cookie | Set cookie `Admin=true` | Role read from a client-controlled cookie |
+| User role can be modified in user profile | `POST /my-account/change-email` JSON | Add `"roleid":2` to the JSON body | Profile update mass-assigns the role field |
+| User ID controlled by request parameter | `GET /my-account?id=` | `?id=carlos` | Page keyed on a client-supplied id, no session check |
+| User ID, unpredictable user IDs | GUID-based `?id=` | Grab carlos's GUID from a blog post author link, then `?id=<guid>` | ID is unguessable but disclosed elsewhere |
+| User ID with data leakage in redirect | `?id=carlos` | Read the 302 body in Burp | Redirect fires but body still holds the account page + API key |
+| User ID with password disclosure | admin edits user; `?id=` | Load another user's account page, read the pre-filled password field in source | Password rendered into the page (masked only in UI) |
+| Insecure direct object references | `GET /download-transcript/<n>.txt` | `/download-transcript/1.txt` | Sequential filenames, no ownership check |
+| URL-based access control circumvented | front-end blocks `/admin` | `GET /` + header `X-Original-URL: /admin/delete` (params on request line) | Back-end honours `X-Original-URL`, front-end doesn't |
+| Method-based access control circumvented | admin-only `POST /admin-roles` | Resend as `GET /admin-roles?username=carlos&action=upgrade` (or method `POSTX`) | Control bound to the method, not the action |
+| Multi-step process, no control on one step | `POST /admin-roles` confirm step | `action=upgrade&confirmed=true&username=wiener` | Final step isn't re-checked; replay it directly |
+| Referer-based access control | `GET /admin-roles?...` | Add header `Referer: https://LAB/admin` | Admin actions gated only on a spoofable Referer |
 
 ## Notes
 
-### IDOR: chat transcripts
-- Recon: "View transcript" downloads `/download-transcript/2.txt`. Sequential numbers mean earlier files belong to other users.
-- Swap the number in Burp Repeater → `1.txt` leaks a previous conversation containing `carlos`'s password → log in as carlos.
-- Root cause: object reference (filename) under user control + no check that the file belongs to the session.
-
-### User ID in request parameter
-- Basic version: `id=wiener` → `id=carlos` straight in the URL bar, page renders normally with carlos's API key.
-- Root cause: server trusts a client-supplied user ID instead of taking the user from the session.
-
-### Data leakage in redirect
-- Changing `id=wiener` to `id=carlos` in the browser just bounces you to `/login`. Look at the request in Burp HTTP history instead: the 302 has a ~3.9 KB body.
-- That body is carlos's rendered account page → API key in plain text.
-- Root cause: the access check redirects *after* the page is already rendered, instead of stopping before generating the sensitive content. Always read the body of a redirect.
-
-### Method-based access control
-- Admin panel upgrades users with `POST /admin-roles`. As wiener that POST is blocked.
-- Right-click → Change request method (or hand-edit) to turn it into `GET /admin-roles?username=carlos&action=upgrade`.
-- Works because the restriction is tied to the HTTP method, not the action. Also try an arbitrary method (e.g. POSTX) if GET is filtered too.
-
-### URL-based access control
-- Front-end gateway allows/denies on the URL path, but the app supports `X-Original-URL` / `X-Rewrite-URL` headers.
-- Request an allowed path (`/`) and smuggle the real target in the header. Put query params (`?username=carlos`) on the main request line, not the header.
-
-### Multi-step process missing a check
-- Admin upgrade is multi-step: step 1 loads a confirmation page, step 2 POSTs `confirmed=true`.
-- The app guards step 1 but assumes step 2 can only follow it. Capture the final POST as an admin, then replay it as the low-priv user with your own `username`.
-
-### Referer-based access control
-- The `/admin` page is protected, but the actions it links to (`/admin-roles`) only check that the `Referer` points to `/admin`.
-- Add/forge `Referer: https://<lab>/admin` on the upgrade request — trivially spoofable, so it's no control at all.
+- Recon: `/robots.txt`, JS source, and compare your requests vs an admin's in Burp.
+- Horizontal (other users) vs vertical (higher privilege) — test both id swaps and role/method tampering.
+- Read 302 bodies: a redirect doesn't mean the sensitive content wasn't rendered.

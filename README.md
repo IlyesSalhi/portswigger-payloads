@@ -12,20 +12,20 @@ One file per topic in `payloads/`. Each row: the lab, where the input lands, the
 
 | Topic | Labs done |
 |-------|-----------|
-| [SQL injection](payloads/sql-injection.md) | 7 |
-| [Cross-site scripting (XSS)](payloads/xss.md) | 0 |
-| [CSRF](payloads/csrf.md) | 3 |
+| [SQL injection](payloads/sql-injection.md) | 15 |
+| [Cross-site scripting (XSS)](payloads/xss.md) | 22 |
+| [CSRF](payloads/csrf.md) | 8 |
 | [Clickjacking](payloads/clickjacking.md) | 0 |
-| [DOM-based vulnerabilities](payloads/dom-based.md) | 0 |
+| [DOM-based vulnerabilities](payloads/dom-based.md) | 5 |
 | [CORS](payloads/cors.md) | 0 |
 | [XXE injection](payloads/xxe.md) | 0 |
 | [SSRF](payloads/ssrf.md) | 4 |
 | [HTTP request smuggling](payloads/request-smuggling.md) | 0 |
-| [OS command injection](payloads/os-command-injection.md) | 0 |
+| [OS command injection](payloads/os-command-injection.md) | 3 |
 | [Server-side template injection](payloads/ssti.md) | 0 |
-| [Path traversal](payloads/path-traversal.md) | 0 |
-| [Access control](payloads/access-control.md) | 7 |
-| [Authentication](payloads/authentication.md) | 2 |
+| [Path traversal](payloads/path-traversal.md) | 6 |
+| [Access control](payloads/access-control.md) | 13 |
+| [Authentication](payloads/authentication.md) | 8 |
 | [WebSockets](payloads/websockets.md) | 0 |
 | [Web cache poisoning](payloads/web-cache-poisoning.md) | 0 |
 | [Web cache deception](payloads/web-cache-deception.md) | 0 |
@@ -34,11 +34,11 @@ One file per topic in `payloads/`. Each row: the lab, where the input lands, the
 | [Business logic vulnerabilities](payloads/business-logic.md) | 0 |
 | [HTTP Host header attacks](payloads/host-header.md) | 0 |
 | [OAuth authentication](payloads/oauth.md) | 0 |
-| [File upload vulnerabilities](payloads/file-upload.md) | 0 |
+| [File upload vulnerabilities](payloads/file-upload.md) | 2 |
 | [JWT attacks](payloads/jwt.md) | 0 |
 | [Prototype pollution](payloads/prototype-pollution.md) | 0 |
 | [GraphQL API vulnerabilities](payloads/graphql.md) | 0 |
 | [Race conditions](payloads/race-conditions.md) | 0 |
 | [NoSQL injection](payloads/nosql-injection.md) | 0 |
-| [API testing](payloads/api-testing.md) | 2 |
+| [API testing](payloads/api-testing.md) | 4 |
 | [Web LLM attacks](payloads/llm-attacks.md) | 0 |

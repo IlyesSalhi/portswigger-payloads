@@ -4,11 +4,17 @@
 
 | Lab | Context / sink | Payload | Why it works |
 |-----|----------------|---------|--------------|
-| CSRF with no / weak token | `POST /my-account/change-email` | Auto-submitting form PoC (hidden `email` field + `document.forms[0].submit()`) | Victim's browser sends the authenticated cookie with the cross-site form; no valid token required |
-| GET-based CSRF | `GET /email/change?email=` | `<img src="https://site/email/change?email=pwned@evil.net">` | State-changing action over GET fires from an image tag, no interaction needed |
-| Token tied to non-session cookie (cookie injection) | change-email form + a CRLF/search sink | `<img src="https://site/?search=test%0d%0aSet-Cookie:%20csrf=gg%3b%20SameSite=None" onerror="document.forms[0].submit()">` then submit a form with `csrf=gg` | Inject a `csrf` cookie via response header, then submit a matching token — server only checks token==cookie, not that it's yours |
+| No defenses | `POST /my-account/change-email` | Auto-submitting form (hidden `email` + `document.forms[0].submit()`) | No token at all; cookie rides cross-site |
+| Token validation depends on request method | change-email | Switch `POST`→`GET`, drop the `csrf` param | GET path isn't token-checked |
+| Token validation depends on token being present | change-email | Omit the `csrf` parameter entirely | Server only validates the token when it's sent |
+| Token not tied to user session | change-email | Use a valid token harvested from your own session | Server accepts any valid token, not just the victim's |
+| Token tied to non-session cookie | change-email + search sink | Inject `csrf` cookie via `?search=...%0d%0aSet-Cookie:...`, then submit matching token | Token is only checked against a cookie you can set |
+| Token duplicated in cookie | change-email | Set `csrf` cookie via injection = token in body (`fake`/`fake`) | "Double submit" compares body to cookie, both attacker-set |
+| SameSite Lax bypass via method override | change-email | GET with `_method=POST` (top-level nav) | Lax allows top-level GET; override turns it into the POST |
+| SameSite Strict bypass via client-side redirect | change-email via on-site redirect | Send victim to an on-site client-side redirect (`...?postId=...` that does `location=`) landing on the action | Request originates same-site, so Strict is satisfied |
 
 ## Notes
 
-- Base PoC templates (form auto-submit and `<img>` GET) are the starting point; adapt the action URL and fields per lab.
-- When a token is validated only against a cookie (not the session), set the cookie yourself (CRLF injection / a sibling-domain sink) and send a token that matches it.
+- Base PoC = auto-submit form or `<img>` GET; adapt action URL and fields.
+- When a token is checked only against a cookie, set the cookie yourself (CRLF/search injection, sibling domain) then send a matching token.
+- SameSite: Lax still allows top-level GET navigations; Strict falls to an on-site redirect/gadget.
