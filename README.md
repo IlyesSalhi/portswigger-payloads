@@ -20,7 +20,7 @@ One file per topic in `payloads/`. Each row: the lab, where the input lands, the
 | [SSRF](payloads/ssrf.md) | 4 |
 | [HTTP request smuggling](payloads/request-smuggling.md) | 0 |
 | [OS command injection](payloads/os-command-injection.md) | 3 |
-| [Server-side template injection](payloads/ssti.md) | 1 |
+| [Server-side template injection](payloads/ssti.md) | 2 |
 | [Path traversal](payloads/path-traversal.md) | 6 |
 | [Access control](payloads/access-control.md) | 13 |
 | [Authentication](payloads/authentication.md) | 9 |
