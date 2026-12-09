@@ -25,14 +25,14 @@ One file per topic in `payloads/`. Each row: the lab, where the input lands, the
 | [Server-side template injection](payloads/ssti.md) | 0 |
 | [Path traversal](payloads/path-traversal.md) | 6 |
 | [Access control](payloads/access-control.md) | 13 |
-| [Authentication](payloads/authentication.md) | 8 |
-| [WebSockets](payloads/websockets.md) | 0 |
+| [Authentication](payloads/authentication.md) | 9 |
+| [WebSockets](payloads/websockets.md) | 1 |
 | [Web cache poisoning](payloads/web-cache-poisoning.md) | 0 |
 | [Web cache deception](payloads/web-cache-deception.md) | 0 |
 | [Insecure deserialization](payloads/insecure-deserialization.md) | 0 |
 | [Information disclosure](payloads/information-disclosure.md) | 0 |
 | [Business logic vulnerabilities](payloads/business-logic.md) | 0 |
-| [HTTP Host header attacks](payloads/host-header.md) | 0 |
+| [HTTP Host header attacks](payloads/host-header.md) | 1 |
 | [OAuth authentication](payloads/oauth.md) | 0 |
 | [File upload vulnerabilities](payloads/file-upload.md) | 2 |
 | [JWT attacks](payloads/jwt.md) | 0 |
