@@ -29,7 +29,7 @@ One file per topic in `payloads/`. Each row: the lab, where the input lands, the
 | [Web cache deception](payloads/web-cache-deception.md) | 0 |
 | [Insecure deserialization](payloads/insecure-deserialization.md) | 0 |
 | [Information disclosure](payloads/information-disclosure.md) | 1 |
-| [Business logic vulnerabilities](payloads/business-logic.md) | 4 |
+| [Business logic vulnerabilities](payloads/business-logic.md) | 5 |
 | [HTTP Host header attacks](payloads/host-header.md) | 1 |
 | [OAuth authentication](payloads/oauth.md) | 0 |
 | [File upload vulnerabilities](payloads/file-upload.md) | 2 |
