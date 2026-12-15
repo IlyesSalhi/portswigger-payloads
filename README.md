@@ -20,7 +20,7 @@ One file per topic in `payloads/`. Each row: the lab, where the input lands, the
 | [SSRF](payloads/ssrf.md) | 4 |
 | [HTTP request smuggling](payloads/request-smuggling.md) | 0 |
 | [OS command injection](payloads/os-command-injection.md) | 3 |
-| [Server-side template injection](payloads/ssti.md) | 2 |
+| [Server-side template injection](payloads/ssti.md) | 4 |
 | [Path traversal](payloads/path-traversal.md) | 6 |
 | [Access control](payloads/access-control.md) | 13 |
 | [Authentication](payloads/authentication.md) | 9 |
@@ -28,8 +28,8 @@ One file per topic in `payloads/`. Each row: the lab, where the input lands, the
 | [Web cache poisoning](payloads/web-cache-poisoning.md) | 0 |
 | [Web cache deception](payloads/web-cache-deception.md) | 0 |
 | [Insecure deserialization](payloads/insecure-deserialization.md) | 0 |
-| [Information disclosure](payloads/information-disclosure.md) | 0 |
-| [Business logic vulnerabilities](payloads/business-logic.md) | 0 |
+| [Information disclosure](payloads/information-disclosure.md) | 1 |
+| [Business logic vulnerabilities](payloads/business-logic.md) | 3 |
 | [HTTP Host header attacks](payloads/host-header.md) | 1 |
 | [OAuth authentication](payloads/oauth.md) | 0 |
 | [File upload vulnerabilities](payloads/file-upload.md) | 2 |
