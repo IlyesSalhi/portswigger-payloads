@@ -13,7 +13,7 @@ One file per topic in `payloads/`. Each row: the lab, where the input lands, the
 | [SQL injection](payloads/sql-injection.md) | 15 |
 | [Cross-site scripting (XSS)](payloads/xss.md) | 22 |
 | [CSRF](payloads/csrf.md) | 8 |
-| [Clickjacking](payloads/clickjacking.md) | 0 |
+| [Clickjacking](payloads/clickjacking.md) | 3 |
 | [DOM-based vulnerabilities](payloads/dom-based.md) | 5 |
 | [CORS](payloads/cors.md) | 0 |
 | [XXE injection](payloads/xxe.md) | 0 |
