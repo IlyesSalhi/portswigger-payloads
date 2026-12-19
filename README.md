@@ -16,7 +16,7 @@ One file per topic in `payloads/`. Each row: the lab, where the input lands, the
 | [Clickjacking](payloads/clickjacking.md) | 5 |
 | [DOM-based vulnerabilities](payloads/dom-based.md) | 5 |
 | [CORS](payloads/cors.md) | 0 |
-| [XXE injection](payloads/xxe.md) | 0 |
+| [XXE injection](payloads/xxe.md) | 1 |
 | [SSRF](payloads/ssrf.md) | 4 |
 | [HTTP request smuggling](payloads/request-smuggling.md) | 0 |
 | [OS command injection](payloads/os-command-injection.md) | 3 |
