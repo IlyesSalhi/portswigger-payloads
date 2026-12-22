@@ -1,6 +1,6 @@
-# PortSwigger Web Security Academy — Lab Notes
+# PortSwigger Web Security Academy: Lab Notes
 
-A structured reference of **114 labs completed** across the [PortSwigger Web Security Academy](https://portswigger.net/web-security). Each entry documents the vulnerability class, injection context, working payload, and — critically — **why it works**: the server-side flaw that makes exploitation possible.
+A structured reference of **114 labs completed** across the [PortSwigger Web Security Academy](https://portswigger.net/web-security). Each entry documents the vulnerability class, injection context, working payload, and, critically, **why it works**: the server-side flaw that makes exploitation possible.
 
 This isn't a cheat sheet. It's a lab journal built for long-term retention and real-world application. Every payload is paired with the reasoning behind it, so the technique transfers beyond the lab environment.
 
@@ -13,7 +13,7 @@ Each topic file in [`payloads/`](payloads/) follows the same structure:
 | **Lab** | Which PortSwigger lab the payload solves |
 | **Context / sink** | Where user input lands (parameter, cookie, header, DOM sink) |
 | **Payload** | The exact injection string |
-| **Why it works** | The underlying flaw — what the server does wrong and why the payload exploits it |
+| **Why it works** | The underlying flaw: what the server does wrong and why the payload exploits it |
 
 Most files include a **Notes** section with cross-cutting observations: detection patterns, bypass strategies, and mistakes to watch for during real assessments.
 
@@ -31,7 +31,7 @@ Most files include a **Notes** section with cross-cutting observations: detectio
 | [XXE Injection](payloads/xxe.md) | **3** | Classic, blind, via file upload |
 | [OS Command Injection](payloads/os-command-injection.md) | **3** | Inline, blind with time delays and out-of-band |
 | [SSTI](payloads/ssti.md) | **4** | FreeMarker, ERB, Tornado, Handlebars sandbox escape |
-| [NoSQL Injection](payloads/nosql-injection.md) | — | Upcoming |
+| [NoSQL Injection](payloads/nosql-injection.md) | - | Upcoming |
 
 ### Client-Side
 
@@ -49,8 +49,8 @@ Most files include a **Notes** section with cross-cutting observations: detectio
 |-------|:----:|-|
 | [Access Control](payloads/access-control.md) | **13** | IDOR, privilege escalation, method/referer-based bypass |
 | [Authentication](payloads/authentication.md) | **9** | Brute-force, 2FA bypass, stay-logged-in cookie, password reset poisoning |
-| [OAuth](payloads/oauth.md) | — | Upcoming |
-| [JWT Attacks](payloads/jwt.md) | — | Upcoming |
+| [OAuth](payloads/oauth.md) | - | Upcoming |
+| [JWT Attacks](payloads/jwt.md) | - | Upcoming |
 
 ### Application Logic & Infrastructure
 
@@ -86,8 +86,8 @@ From [`sql-injection.md`](payloads/sql-injection.md):
 
 ## Why This Exists
 
-Doing the lab is the easy part. The hard part is remembering *why* a payload worked six months later when you're on an actual engagement or in an interview. This repo is built to be the reference I come back to — structured for lookup, not just completion.
+Doing the lab is the easy part. The hard part is remembering *why* a payload worked six months later when you're on an actual engagement or in an interview. This repo is built to be the reference I come back to, structured for lookup, not just completion.
 
 ## License
 
-Personal reference material. Use it to study, not to skip labs — the learning is in the doing.
+Personal reference material. Use it to study, not to skip labs. The learning is in the doing.
