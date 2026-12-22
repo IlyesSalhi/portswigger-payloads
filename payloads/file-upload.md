@@ -1,4 +1,6 @@
-# File upload vulnerabilities
+# File upload
+
+[< Back to all topics](../README.md)
 
 ## Payloads
 

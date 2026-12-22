@@ -1,5 +1,7 @@
 # Cross-site scripting (XSS)
 
+[< Back to all topics](../README.md)
+
 ## Payloads
 
 | Lab | Context / sink | Payload | Why it works |
@@ -29,6 +31,6 @@
 
 ## Notes
 
-- `innerHTML` / DOM sinks don't run bare `<script>` — use `<img onerror>` / `<svg onload>`.
+- `innerHTML` / DOM sinks don't run bare `<script>`. Use `<img onerror>` / `<svg onload>` instead.
 - When tags/attrs are filtered, brute-force the allowed set with Burp Intruder (tag list, then event list).
 - Fragment (`#x`) + `autofocus`/`accesskey` fires handlers with no victim interaction.

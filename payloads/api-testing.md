@@ -1,5 +1,7 @@
 # API testing
 
+[< Back to all topics](../README.md)
+
 ## Payloads
 
 | Lab | Context / sink | Payload | Why it works |
@@ -12,7 +14,7 @@
 ## Notes
 
 ### Mass assignment
-- Recon: the response leaks the full user object (`username`, `email`, `apikey`, `roleid`) — those are the fields to inject.
+- Recon: the response leaks the full user object (`username`, `email`, `apikey`, `roleid`) ; those are the fields to inject.
 
 ### Server-side parameter pollution
 - URL-encode separators so they survive into the back-end query: `&`→`%26`, `#`→`%23`, `=`→`%3d`.

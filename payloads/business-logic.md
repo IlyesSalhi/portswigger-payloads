@@ -1,4 +1,6 @@
-# Business logic vulnerabilities
+# Business logic
+
+[< Back to all topics](../README.md)
 
 ## Payloads
 

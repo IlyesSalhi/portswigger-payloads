@@ -1,5 +1,7 @@
 # Access control
 
+[< Back to all topics](../README.md)
+
 ## Payloads
 
 | Lab | Context / sink | Payload | Why it works |
@@ -21,5 +23,5 @@
 ## Notes
 
 - Recon: `/robots.txt`, JS source, and compare your requests vs an admin's in Burp.
-- Horizontal (other users) vs vertical (higher privilege) — test both id swaps and role/method tampering.
+- Horizontal (other users) vs vertical (higher privilege): test both id swaps and role/method tampering.
 - Read 302 bodies: a redirect doesn't mean the sensitive content wasn't rendered.

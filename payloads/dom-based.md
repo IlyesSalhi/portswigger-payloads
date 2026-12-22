@@ -1,5 +1,7 @@
 # DOM-based vulnerabilities
 
+[< Back to all topics](../README.md)
+
 ## Payloads
 
 | Lab | Context / sink | Payload | Why it works |
@@ -13,4 +15,4 @@
 ## Notes
 
 - Web-message labs: host an iframe/`postMessage` on the exploit server; most need no interaction.
-- Always check for an origin check in the `message` handler — its absence is the bug.
+- Always check for an origin check in the `message` handler; its absence is the bug.

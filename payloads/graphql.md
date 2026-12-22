@@ -1,9 +1,10 @@
-# GraphQL API vulnerabilities
+# GraphQL
+
+[< Back to all topics](../README.md)
 
 ## Payloads
 
 | Lab | Context / sink | Payload | Why it works |
 |-----|----------------|---------|--------------|
-|     |                |         |              |
 
 ## Notes
